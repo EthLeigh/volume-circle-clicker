@@ -1,8 +1,53 @@
+:root {
+  --light-color: rgb(235, 235, 235);
+  --dark-color: rgb(25, 25, 25);
+}
+
 body {
-  background-color: black;
   font-family: monospace;
   font-size: 1rem;
   user-select: none;
+  transition: background-color 500ms ease-in-out;
+}
+
+body.light {
+  background-color: var(--light-color);
+}
+
+body.dark {
+  background-color: var(--dark-color);
+}
+
+#theme-toggle-container {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+#theme-toggle-container > button {
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+  outline: none;
+  cursor: pointer;
+  border: none;
+}
+
+#light-theme-button {
+  color: var(--dark-color);
+  background-color: var(--light-color);
+}
+
+#dark-theme-button {
+  color: var(--light-color);
+  background-color: var(--dark-color);
+}
+
+.light #light-theme-button,
+.dark #dark-theme-button {
+  display: none;
 }
 
 #success-label-template,
@@ -15,19 +60,20 @@ body {
   z-index: 1;
   position: absolute;
   text-align: center;
-  margin: -10px -7px;
+  margin: -17px -11px;
   pointer-events: none;
+  font-size: 1.5rem;
   font-weight: bold;
   text-shadow: 0 0 8px;
   animation: fade-out 1s ease-out forwards;
 }
 
 .fail-label {
-  color: red;
+  color: rgb(255, 45, 25);
 }
 
 .success-label {
-  color: green;
+  color: rgb(45, 255, 25);
 }
 
 #volume-display {
@@ -44,15 +90,29 @@ body {
 }
 
 #volume-bar {
-  accent-color: white;
   width: 512px;
   margin: 0;
 }
 
+.light #volume-bar {
+  accent-color: var(--dark-color);
+}
+
+.dark #volume-bar {
+  accent-color: var(--light-color);
+}
+
 #volume-label {
-  color: white;
-  text-shadow: 0 0 8px black;
   margin: 0;
+  text-shadow: 0 0 8px;
+}
+
+.light #volume-label {
+  color: var(--dark-color);
+}
+
+.dark #volume-label {
+  color: var(--light-color);
 }
 
 .circle {
@@ -66,7 +126,7 @@ body {
 .click-circle {
   position: absolute;
   opacity: 0;
-  background-color: white;
+  background-color: var(--dark-color);
   width: 64px;
   height: 64px;
   border-radius: 100%;
@@ -75,6 +135,14 @@ body {
   border: none;
   animation: fade-in 1s ease-in 200ms forwards;
   transition: transform 200ms ease-out;
+}
+
+.light .click-circle {
+  background-color: var(--dark-color);
+}
+
+.dark .click-circle {
+  background-color: var(--light-color);
 }
 
 .click-circle:hover {
@@ -89,10 +157,18 @@ body {
   height: 256px;
   border-radius: 100%;
   box-sizing: border-box;
-  border: 1px solid white;
+  border: 1px solid;
   pointer-events: none;
   animation: fade-zoom-in 4s ease-in-out forwards;
   transition: transform 200ms ease-out;
+}
+
+.light .approach-circle {
+  border-color: var(--dark-color);
+}
+
+.dark .approach-circle {
+  border-color: var(--light-color);
 }
 
 #template-circle {

@@ -10,7 +10,12 @@
   <script src="js/main.js" defer></script>
 </head>
 
-<body>
+<body class="dark">
+  <div id="theme-toggle-container">
+    <button id="light-theme-button" onclick="handleThemeChange(true)">☀︎</button>
+    <button id="dark-theme-button" onclick="handleThemeChange(false)">⏾</button>
+  </div>
+
   <div id="volume-display">
     <input
       id="volume-bar"

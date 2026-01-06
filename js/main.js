@@ -75,4 +75,12 @@ const handleCircleClick = async (evt) => {
   removeCircle(circle.id);
 };
 
+const handleThemeChange = async (light) => {
+  if (light) {
+    document.body.classList.replace("dark", "light");
+  } else {
+    document.body.classList.replace("light", "dark");
+  }
+};
+
 setInterval(createCircle, 750);
