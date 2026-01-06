@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>Cool Volume Control</title>
+  <link rel="stylesheet" href="styles.css"></link>
+  <script src="js/util/sleep.js"></script>
+  <script src="js/util/randomRange.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <div id="volume-display">
+    <input
+      id="volume-bar"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+    />
+
+    <p id="volume-label">Volume: 0%</p>
+  </div>
+
+  <div class="circle" id="template-circle">
+    <div class="approach-circle"></div>
+    <button class="click-circle" onclick="handleCircleClick(event)"></button>
+  </div>
+
+  <p id="success-label-template" class="success-label">✓</p> 
+  <p id="fail-label-template" class="fail-label">✖</p>
+</body>

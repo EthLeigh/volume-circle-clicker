@@ -1,0 +1,140 @@
+body {
+  background-color: black;
+  font-family: monospace;
+  font-size: 1rem;
+  user-select: none;
+}
+
+#success-label-template,
+#fail-label-template {
+  display: none;
+}
+
+.success-label,
+.fail-label {
+  z-index: 1;
+  position: absolute;
+  text-align: center;
+  margin: -10px -7px;
+  pointer-events: none;
+  font-weight: bold;
+  text-shadow: 0 0 8px;
+  animation: fade-out 1s ease-out forwards;
+}
+
+.fail-label {
+  color: red;
+}
+
+.success-label {
+  color: green;
+}
+
+#volume-display {
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  align-items: center;
+  pointer-events: none;
+}
+
+#volume-bar {
+  accent-color: white;
+  width: 512px;
+  margin: 0;
+}
+
+#volume-label {
+  color: white;
+  text-shadow: 0 0 8px black;
+  margin: 0;
+}
+
+.circle {
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 200ms ease-out;
+}
+
+.click-circle {
+  position: absolute;
+  opacity: 0;
+  background-color: white;
+  width: 64px;
+  height: 64px;
+  border-radius: 100%;
+  transform-origin: center center;
+  outline: none;
+  border: none;
+  animation: fade-in 1s ease-in 200ms forwards;
+  transition: transform 200ms ease-out;
+}
+
+.click-circle:hover {
+  transform: scale(1.2);
+}
+
+.approach-circle {
+  position: absolute;
+  opacity: 0;
+  transform-origin: center center;
+  min-width: 256px;
+  height: 256px;
+  border-radius: 100%;
+  box-sizing: border-box;
+  border: 1px solid white;
+  pointer-events: none;
+  animation: fade-zoom-in 4s ease-in-out forwards;
+  transition: transform 200ms ease-out;
+}
+
+#template-circle {
+  top: 50%;
+  left: 50%;
+  display: none;
+}
+
+@keyframes fade-zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(1);
+    border-width: 1px;
+  }
+
+  100% {
+    transform: scale(0.1);
+    border-width: 8px;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
